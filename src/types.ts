@@ -62,6 +62,22 @@ export interface Gate {
   targetDate?: string // YYYY-MM-DD, optional; drives "days left" and the pace line
 }
 
+// Job-search counts the sensei copies from the Notion Pipeline at /kata, so the
+// dashboard can show them. Counts and dates only: no company names or notes.
+export interface PipelineSummary {
+  syncedAt: string // ISO
+  waiting: number // applied, no answer yet
+  interviewing: number
+  offer: number
+  closedNoScreen: number // rejected or ghosted before any screen
+  closedAfterScreen: number // rejected or ghosted after a recruiter screen or later
+  heardBack: number // applications that got any reply
+  waitingOnReferral: number
+  toApply: number
+  passed: number
+  appliedDates: string[] // YYYY-MM-DD, one per application
+}
+
 // The user's campaign: their strategy from where they are to an offer, split
 // into as many gates as it needs. Written by the sensei at /initiate and
 // re-planned at /reflect.
@@ -87,6 +103,8 @@ export interface DojoState {
   campaignStartDate?: string // YYYY-MM-DD — the day the search began; drives the "Day N" counter
   dailyTarget?: number // reps per full training day (default 7)
   campaign?: Campaign // absent until /initiate writes one
+  pipeline?: PipelineSummary // written by the sensei at /kata
+  dailyFloor?: number // reps that make a day count (default 3)
   currentGateId?: string // the gate you're working on; advances on READINESS, never the calendar
   gateStartedDate?: string // YYYY-MM-DD — when the current gate began
   milestonesDone?: Record<string, number[]> // gate id -> indexes (into that gate's milestones) checked off

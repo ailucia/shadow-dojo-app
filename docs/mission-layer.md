@@ -47,6 +47,7 @@ Comp and Reason.
 | Type | select: rep, target | The direct call: rep = real stakes, practice-first; target = you'd want to land there |
 | Status | select | See below |
 | Applied | date | |
+| Furthest stage | select: applied, recruiter screen, hiring manager, onsite, offer | Only moves forward; kept when a row closes |
 | JD | url | |
 | JD summary, Company Brief, Comp, Location | text | Copied from Patrol Pulls or filled by Scout |
 | Date JD opened | date | |

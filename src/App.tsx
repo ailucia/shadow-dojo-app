@@ -4,6 +4,7 @@ import { useDojo } from './store/dojo'
 import { Onboarding } from './features/onboarding/Onboarding'
 import { Dojo } from './features/dojo/Dojo'
 import { Log } from './features/log/Log'
+import { Dashboard } from './features/dashboard/Dashboard'
 import { TopBar } from './components/TopBar'
 import { RewardLayer } from './components/RewardLayer'
 import { RankUpOverlay } from './components/RankUpOverlay'
@@ -73,7 +74,8 @@ export default function App() {
       <div className="p-5 md:p-8" style={{ maxWidth: 1040, margin: '0 auto' }}>
         <TopBar />
         <Routes>
-          <Route path="/" element={<Dojo />} />
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/dojo" element={<Dojo />} />
           <Route path="/log" element={<Log />} />
         </Routes>
       </div>

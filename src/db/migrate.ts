@@ -38,6 +38,10 @@ export function migrateDojo(raw: DojoState): DojoState {
 }
 
 const PHASES: GatePhase[] = ['prep', 'apply', 'interview', 'close']
+const PIPELINE_COUNTS = [
+  'waiting', 'interviewing', 'offer', 'closedNoScreen', 'closedAfterScreen',
+  'heardBack', 'waitingOnReferral', 'toApply', 'passed',
+] as const
 const isStr = (v: unknown): v is string => typeof v === 'string'
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -60,6 +64,12 @@ export function validateSnapshot(snap: unknown): string | null {
       if (!Array.isArray(g.milestones) || !g.milestones.every(isStr)) return `Gate "${g.name}" needs a list of milestones.`
       if (!PHASES.includes(g.phase as GatePhase)) return `Gate "${g.name}" has an unknown phase.`
     }
+  }
+  if (d.pipeline !== undefined) {
+    const p = d.pipeline
+    if (!isObj(p) || !isStr(p.syncedAt)) return 'dojo.pipeline needs a syncedAt timestamp.'
+    for (const k of PIPELINE_COUNTS) if (!isNum(p[k])) return `dojo.pipeline.${k} must be a number.`
+    if (!Array.isArray(p.appliedDates) || !p.appliedDates.every(isStr)) return 'dojo.pipeline.appliedDates must be a list of dates.'
   }
   for (const key of ['techniques', 'training', 'log'] as const) {
     if (snap[key] !== undefined && !Array.isArray(snap[key])) return `${key} must be a list.`
