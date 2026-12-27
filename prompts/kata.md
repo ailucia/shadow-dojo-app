@@ -45,6 +45,8 @@ Follow their coaching style from `my/sensei-context.md` throughout.
   - Any interview request or scheduling → `interviewing`.
   - Offer → `offer`.
   - A no at any stage → `rejected`.
+- **Furthest stage:** when a thread shows a screen or a later round, raise `Furthest stage` to
+  match, under the same Permissions rule as status.
 - **Never move a row backward,** and never set `to-apply`, `waiting on referral` or `passed`.
   Those are the user's calls.
 - **Notes:** add one line per change (`<date> <status>: <sender domain>, <thread link>`). Never
@@ -99,7 +101,23 @@ items dated today, `order` 0..N, sized to `dailyTarget`. Fewer on a low day is f
 Price XP by exposure (SENSEI.md). Every rep needs a unique `id` (`tr_sensei_<short>`) and a
 `kind`.
 
-## 4 · Log it
+## 4 · Refresh the dashboard's pipeline
+
+If the Mission Layer is set up, write `dojo.pipeline` in the save from the Pipeline database,
+after any status changes above (shape in SENSEI.md). Count every row, not only the open views.
+Counts and dates only: no company names, roles or notes.
+
+- **Applied rows** are those with an `Applied` date. `appliedDates` lists one date per row.
+- `waiting` = `applied`; `interviewing`; `offer`.
+- **Closed** (`rejected` or `ghosted`, with an `Applied` date): `closedAfterScreen` if
+  `Furthest stage` is `recruiter screen` or later, else `closedNoScreen`.
+- `heardBack` = applied rows where the company replied (anything but silence).
+- `waitingOnReferral`, `toApply`, `passed`: rows at those statuses.
+- `syncedAt`: now.
+
+If Pipeline has no `Furthest stage` property, ask before adding it.
+
+## 5 · Log it
 
 Add one `sensei` log entry: the shape of today in a sentence. Then remind them to click **Sync
 sensei**.

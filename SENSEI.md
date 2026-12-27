@@ -173,6 +173,14 @@ that fails validation is rejected without replacing anything, and the app shows 
       ]
     },
     "currentGateId": "stories",
+    "dailyFloor": 3,                // optional: reps that make a day count (default 3)
+    "pipeline": {                   // optional: written at /kata from Notion; counts only
+      "syncedAt": "ISO",
+      "waiting": 0, "interviewing": 0, "offer": 0,
+      "closedNoScreen": 0, "closedAfterScreen": 0, "heardBack": 0,
+      "waitingOnReferral": 0, "toApply": 0, "passed": 0,
+      "appliedDates": ["YYYY-MM-DD"] // one per application
+    },
     "gateStartedDate": "YYYY-MM-DD",
     "milestonesDone": { "stories": [0] } // gate id -> indexes of checked milestones
   },

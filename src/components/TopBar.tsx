@@ -81,6 +81,9 @@ export function TopBar() {
       </div>
       <nav className="flex gap-2">
         <NavLink to="/" className={link} end>
+          📊 Dashboard
+        </NavLink>
+        <NavLink to="/dojo" className={link}>
           🏯 Dojo
         </NavLink>
         <NavLink to="/log" className={link}>
